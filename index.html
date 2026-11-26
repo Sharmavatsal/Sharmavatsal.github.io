@@ -147,6 +147,7 @@
             justify-content: center;
         }
         nav {
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -216,6 +217,32 @@
             width: 1px;
             height: 24px;
             background: var(--border);
+        }
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--bg-card-hover);
+            -webkit-tap-highlight-color: transparent;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .menu-toggle span {
+            display: block;
+            width: 18px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--text-primary);
+            transition: transform 0.25s ease, opacity 0.2s ease;
+        }
+        .menu-toggle:focus-visible, .nav-links a:focus-visible {
+            outline: 2px solid var(--cyan);
+            outline-offset: 3px;
         }
 
         /* ---- Hero ---- */
@@ -779,6 +806,7 @@
         @media (max-width: 768px) {
             body {
                 cursor: auto;
+                -webkit-text-size-adjust: 100%;
             }
             a, button {
                 cursor: pointer;
@@ -786,25 +814,220 @@
             .cursor-glow, .cursor-ring, .cursor-dot {
                 display: none;
             }
+
+            .nav-wrap {
+                top: 12px;
+                width: calc(100% - 24px);
+            }
+            nav {
+                height: 58px;
+                padding: 0 14px 0 18px;
+                border-radius: 16px;
+            }
+            .logo {
+                font-size: 19px;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+            nav.nav-open .menu-toggle {
+                border-color: var(--border-accent);
+                background: var(--cyan-muted);
+            }
+            nav.nav-open .menu-toggle span:first-child {
+                transform: translateY(7px) rotate(45deg);
+            }
+            nav.nav-open .menu-toggle span:nth-child(2) {
+                opacity: 0;
+            }
+            nav.nav-open .menu-toggle span:last-child {
+                transform: translateY(-7px) rotate(-45deg);
+            }
             .nav-links {
-                gap: 16px;
+                display: none;
+                position: absolute;
+                top: calc(100% + 10px);
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 2px;
+                padding: 8px;
+                border: 1px solid var(--border);
+                border-radius: 16px;
+                background: rgba(13, 13, 13, 0.94);
+                backdrop-filter: blur(24px) saturate(180%);
+                -webkit-backdrop-filter: blur(24px) saturate(180%);
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+            }
+            nav.nav-open .nav-links {
+                display: flex;
             }
             .nav-links a {
-                font-size: 12px;
+                align-items: flex-start;
+                padding: 11px 14px;
+                border-radius: 10px;
+                font-size: 14px;
+            }
+            .nav-links a::after {
+                bottom: 6px;
+                left: 14px;
+            }
+            .nav-links a:hover::after, .nav-links a.active::after {
+                width: calc(100% - 28px);
+            }
+            .nav-links a.active {
+                background: var(--cyan-muted);
+                color: #ffffff;
             }
             .nav-divider {
                 display: none;
             }
-            .profile-section {
-                grid-template-columns: 1fr;
-                gap: 44px;
-            }
-            .flip-card {
-                max-width: 380px;
-                margin: 0 auto;
+
+            .container {
+                padding: 0 18px;
             }
             .hero {
-                padding-top: 140px;
+                min-height: 100svh;
+                padding: 116px 18px 76px;
+            }
+            .hero-badge {
+                padding: 7px 14px;
+                margin-bottom: 22px;
+                font-size: 10px;
+                letter-spacing: 1px;
+            }
+            .hero-name {
+                font-size: clamp(42px, 14vw, 64px);
+                margin-bottom: 12px;
+            }
+            .hero-role {
+                font-size: clamp(20px, 7vw, 30px);
+                white-space: normal;
+                margin-bottom: 18px;
+            }
+            .hero-sub {
+                padding: 0 4px;
+                margin-bottom: 32px;
+                font-size: 15px;
+                line-height: 1.7;
+            }
+            .hero-buttons, .contact-buttons {
+                width: 100%;
+                max-width: 420px;
+                margin: 0 auto;
+                gap: 10px;
+            }
+            .cta-btn {
+                padding: 13px 22px;
+                font-size: 13px;
+            }
+            .scroll-hint {
+                bottom: 18px;
+                font-size: 10px;
+            }
+
+            .section-title {
+                gap: 10px;
+                margin-bottom: 30px;
+                font-size: 24px;
+            }
+            .section-title .muted {
+                font-size: 11px;
+            }
+            .profile-section {
+                padding: 56px 0 24px;
+                grid-template-columns: 1fr;
+                gap: 34px;
+            }
+            .profile-info h2 {
+                font-size: 24px;
+            }
+            .profile-info p {
+                margin-bottom: 14px;
+                font-size: 14px;
+                line-height: 1.75;
+            }
+            .flip-card {
+                max-width: 340px;
+                margin: 0 auto;
+            }
+            .marquee {
+                padding: 14px 0;
+                margin: 28px 0 56px;
+            }
+            .marquee-track {
+                gap: 28px;
+            }
+            .marquee-track span {
+                font-size: 13px;
+            }
+
+            .projects-section, .skills-section, .timeline-section, .contact-section {
+                margin: 64px 0;
+            }
+            .projects-grid, .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .project-card {
+                padding: 24px 20px;
+                border-radius: 16px;
+            }
+            .project-desc {
+                margin-bottom: 18px;
+                font-size: 14px;
+                line-height: 1.7;
+            }
+            .skill-box {
+                padding: 22px 20px;
+            }
+            .timeline {
+                padding-left: 26px;
+            }
+            .timeline::before {
+                left: 4px;
+            }
+            .timeline-item {
+                margin-bottom: 16px;
+                padding: 18px;
+                border-radius: 12px;
+            }
+            .timeline-item::before {
+                left: -23px;
+                top: 22px;
+                width: 9px;
+                height: 9px;
+            }
+            .contact-intro {
+                margin-bottom: 30px;
+                font-size: 14px;
+            }
+            footer {
+                padding: 40px 0 32px;
+                margin-top: 56px;
+            }
+            .footer-links {
+                gap: 18px 22px;
+                margin-bottom: 22px;
+            }
+            .footer-text {
+                font-size: 11px;
+                line-height: 1.8;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons, .contact-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .cta-btn {
+                justify-content: center;
+                width: 100%;
+            }
+            .section-title {
+                font-size: 22px;
             }
         }
     </style>
@@ -822,7 +1045,12 @@
     <div class="nav-wrap">
         <nav id="nav">
             <a href="#" class="logo">vatsal</a>
-            <ul class="nav-links">
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
                 <li><a href="#projects" class="nav-link">Projects</a></li>
                 <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#experience" class="nav-link">Experience</a></li>
@@ -1190,6 +1418,30 @@
 
         // ---- Nav active link + shrink on scroll ----
         const nav = document.getElementById('nav');
+        const menuToggle = document.getElementById('menuToggle');
+
+        function closeMenu() {
+            nav.classList.remove('nav-open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', 'Open navigation menu');
+        }
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('nav-open');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        });
+        document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', closeMenu));
+        document.addEventListener('click', e => {
+            if (!nav.contains(e.target)) closeMenu();
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeMenu();
+        });
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) closeMenu();
+        });
+
         window.addEventListener('scroll', () => {
             const sections = document.querySelectorAll('section[id], div[id="profile"]');
             const navLinks = document.querySelectorAll('.nav-link');
